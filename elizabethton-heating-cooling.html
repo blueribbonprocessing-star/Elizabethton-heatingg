@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elizabethton Heating & Cooling | Johnson City, TN</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0d1f3c;
+      --blue:        #1a3a6b;
+      --blue-mid:    #1e5fa8;
+      --accent:      #e8601c;
+      --accent-lt:   #f47d3a;
+      --light:       #f4f7fb;
+      --text:        #1e2535;
+      --muted:       #6b7a8d;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ═══ HEADER ═══ */
+    header {
+      background: var(--navy);
+      height: 72px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 14px rgba(0,0,0,.45);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon { width: 46px; height: 46px; flex-shrink: 0; }
+
+    .logo-text strong {
+      display: block;
+      color: #fff;
+      font-size: 1.05rem;
+      letter-spacing: .02em;
+    }
+
+    .logo-text span {
+      display: block;
+      color: var(--accent-lt);
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: #c0d0e8;
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: .87rem;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: #fff; }
+
+    nav a.cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: background .2s;
+    }
+
+    nav a.cta:hover { background: var(--accent-lt); }
+
+    /* ═══ ANNOUNCEMENT STRIP ═══ */
+    .strip {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 11px 5%;
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 55%, var(--blue-mid) 100%);
+      color: #fff;
+      padding: 96px 5% 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -80px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.03);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 80px; bottom: -140px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: rgba(232,96,28,.07);
+    }
+
+    .hero-inner { max-width: 640px; position: relative; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232,96,28,.18);
+      border: 1px solid rgba(232,96,28,.38);
+      color: #f9ad7a;
+      font-size: .76rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--accent-lt); }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #a8c2e0;
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 510px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .96rem;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-primary:hover { background: var(--accent-lt); transform: translateY(-2px); }
+
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,.32);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .96rem;
+      transition: border-color .2s, background .2s;
+    }
+
+    .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.07); }
+
+    .stars-row {
+      margin-top: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stars { color: #fbbf24; font-size: 1.15rem; letter-spacing: 2px; }
+    .stars-label { color: #7a9abc; font-size: .84rem; }
+
+    /* ═══ TRUST BAR ═══ */
+    .trust-bar {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: #8da8c8;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 28px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      border-right: 1px solid rgba(255,255,255,.07);
+    }
+
+    .trust-item:last-child { border-right: none; }
+
+    .trust-item .ti { color: var(--accent-lt); font-size: 1rem; }
+
+    /* ═══ SECTIONS ═══ */
+    section { padding: 80px 5%; }
+
+    .sec-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    section h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin-bottom: 48px;
+    }
+
+    /* ═══ SERVICES ═══ */
+    #services { background: var(--light); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .svc-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 30px 24px;
+      box-shadow: 0 2px 14px rgba(0,0,0,.06);
+      border-top: 3px solid var(--accent);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .svc-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+
+    .svc-card .svc-icon { font-size: 2rem; margin-bottom: 14px; }
+
+    .svc-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .svc-card p { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+
+    /* ═══ ABOUT / WHY US ═══ */
+    #about { background: #fff; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .trust-item  { border-right: none; padding: 12px 18px; }
+      nav          { display: none; }
+    }
+
+    .about-visual {
+      background: linear-gradient(150deg, var(--navy), var(--blue));
+      border-radius: 14px;
+      padding: 42px 34px;
+      color: #fff;
+    }
+
+    .stat { display: flex; align-items: center; gap: 18px; padding: 18px 0; }
+
+    .stat + .stat { border-top: 1px solid rgba(255,255,255,.1); }
+
+    .stat-num {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-lt);
+      min-width: 68px;
+      line-height: 1;
+    }
+
+    .stat-label { color: #a8c2e0; font-size: .88rem; line-height: 1.45; }
+
+    .why-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .why-item { display: flex; gap: 14px; align-items: flex-start; }
+
+    .check-circle {
+      width: 28px; height: 28px;
+      background: var(--accent);
+      border-radius: 50%;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-item h4 { font-size: .97rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .why-item p  { font-size: .86rem; color: var(--muted); line-height: 1.55; }
+
+    /* ═══ CONTACT ═══ */
+    #contact { background: var(--light); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 22px; }
+
+    .cd-item { display: flex; gap: 14px; align-items: flex-start; }
+
+    .cd-icon {
+      width: 44px; height: 44px;
+      background: var(--navy);
+      border-radius: 8px;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .cd-item h4 {
+      font-size: .76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      margin-bottom: 3px;
+    }
+
+    .cd-item p, .cd-item a {
+      font-size: .97rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .cd-item a:hover { color: var(--accent); }
+
+    .review-box {
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 22px 24px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .review-stars { color: #fbbf24; font-size: 1.3rem; letter-spacing: 2px; }
+    .review-text  { font-size: .88rem; color: #a8c2e0; line-height: 1.5; }
+    .review-text strong { color: #fff; display: block; margin-bottom: 2px; }
+
+    /* Contact Form */
+    .contact-form {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+
+    .contact-form h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+
+    .form-row { display: flex; gap: 14px; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      border: 1.5px solid #dde4ef;
+      border-radius: 5px;
+      padding: 10px 13px;
+      font-size: .92rem;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+      background: #fff;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--blue-mid);
+    }
+
+    .field textarea { resize: vertical; min-height: 88px; }
+
+    .form-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 13px;
+      font-size: .96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+      font-family: inherit;
+    }
+
+    .form-btn:hover { background: var(--accent-lt); }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--navy);
+      color: #6a87a6;
+      text-align: center;
+      padding: 28px 5%;
+      font-size: .83rem;
+      border-top: 3px solid var(--accent);
+    }
+
+    footer strong { color: #c8d8ec; }
+    footer a { color: var(--accent-lt); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header>
+  <a href="#" class="logo">
+    <!-- Logo: split circle with flame (right) + snowflake (left) -->
+    <svg class="logo-icon" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Base circle -->
+      <circle cx="23" cy="23" r="23" fill="#1a3a6b"/>
+      <!-- Warm half tint -->
+      <path d="M23 0 A23 23 0 0 1 23 46 Z" fill="#e8601c" opacity=".12"/>
+      <!-- Dividing line -->
+      <line x1="23" y1="5" x2="23" y2="41" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+      <!-- FLAME (right half) -->
+      <path d="M29 15 C29 15 26 19 27 22 C27.8 24.5 26 26 26 26 C26 26 24 23 24.5 20 C22 22 22 26 23 28 C20.5 27 19.5 24 20 21 C17.5 23.5 18 28 20 30 C18 29 17 26 17.5 23 C16 25 16 30 19 33" stroke="#f47d3a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="29" cy="32" r="2.5" fill="none" stroke="#f47d3a" stroke-width="1.5"/>
+      <!-- SNOWFLAKE (left half) -->
+      <line x1="10" y1="23" x2="20" y2="23" stroke="#7ec8f8" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="15" y1="17.5" x2="15" y2="28.5" stroke="#7ec8f8" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="11.5" y1="19.5" x2="18.5" y2="26.5" stroke="#7ec8f8" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="11.5" y1="26.5" x2="18.5" y2="19.5" stroke="#7ec8f8" stroke-width="1.7" stroke-linecap="round"/>
+      <!-- Snowflake tips -->
+      <circle cx="15" cy="17.5" r="1.1" fill="#7ec8f8"/>
+      <circle cx="15" cy="28.5" r="1.1" fill="#7ec8f8"/>
+      <circle cx="10"  cy="23"   r="1.1" fill="#7ec8f8"/>
+      <circle cx="20"  cy="23"   r="1.1" fill="#7ec8f8"/>
+    </svg>
+    <div class="logo-text">
+      <strong>Elizabethton</strong>
+      <span>Heating &amp; Cooling</span>
+    </div>
+  </a>
+
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="cta" href="tel:4239293157">&#128222;&nbsp;(423) 929-3157</a>
+  </nav>
+</header>
+
+<!-- ═══════ STRIP ═══════ -->
+<div class="strip">&#9733; Serving Johnson City &amp; the Greater Tri-Cities Area &nbsp;&#183;&nbsp; Call Today: (423) 929-3157</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge">&#11088; 5.0 Stars &nbsp;·&nbsp; Johnson City, TN</div>
+    <h1>Your Home's Comfort,<br /><em>Handled Right.</em></h1>
+    <p>Elizabethton Heating &amp; Cooling provides reliable HVAC installation, repair, and seasonal maintenance for homes and businesses across Central Tennessee — done professionally, every time.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="tel:4239293157">&#128222; Call (423) 929-3157</a>
+      <a class="btn-ghost"   href="#contact">Free Estimate</a>
+    </div>
+    <div class="stars-row">
+      <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="stars-label">5.0 · 4 Google Reviews</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRUST BAR ═══════ -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="ti">&#10003;</span> Licensed &amp; Insured</div>
+  <div class="trust-item"><span class="ti">&#10003;</span> Free Estimates</div>
+  <div class="trust-item"><span class="ti">&#10003;</span> Residential &amp; Commercial</div>
+  <div class="trust-item"><span class="ti">&#10003;</span> All Major Brands</div>
+  <div class="trust-item"><span class="ti">&#10003;</span> Emergency Service</div>
+</div>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section id="services">
+  <div class="sec-label">What We Do</div>
+  <h2>Our Services</h2>
+  <p class="sec-sub">Full-service HVAC for every season — from routine tune-ups to complete system installs.</p>
+
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon">&#10052;&#65039;</div>
+      <h3>AC Installation &amp; Repair</h3>
+      <p>New central air systems, refrigerant service, compressor repair, and fast same-day diagnostics.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">&#128293;</div>
+      <h3>Heating Systems</h3>
+      <p>Furnace installation and repair, gas heating, heat strips, and emergency heating calls.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">&#9854;</div>
+      <h3>Heat Pump Service</h3>
+      <p>Expert heat pump repair, replacement, and efficiency tune-ups for year-round comfort.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">&#128260;</div>
+      <h3>Preventive Maintenance</h3>
+      <p>Seasonal tune-ups that lower energy bills, extend equipment life, and prevent breakdowns.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">&#127757;</div>
+      <h3>Indoor Air Quality</h3>
+      <p>Filtration upgrades, humidity control, and ventilation solutions for cleaner, healthier air.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">&#9889;</div>
+      <h3>Emergency Service</h3>
+      <p>HVAC problems don't wait — neither do we. Available when you need help most.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT / WHY US ═══════ -->
+<section id="about">
+  <div class="about-grid">
+
+    <!-- Stats panel -->
+    <div class="about-visual">
+      <div class="stat">
+        <div class="stat-num">5.0</div>
+        <div class="stat-label">Average Google Rating<br />Perfect 5-star score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">TN</div>
+        <div class="stat-label">Licensed &amp; Insured<br />State of Tennessee</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction Focused<br />Every job, every time</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Local</div>
+        <div class="stat-label">Johnson City based<br />Tri-Cities area coverage</div>
+      </div>
+    </div>
+
+    <!-- Why us text -->
+    <div>
+      <div class="sec-label">Why Choose Us</div>
+      <h2>HVAC Done the Right Way</h2>
+      <p class="sec-sub">We're a local company — you'll get a real technician who cares about the quality of the work.</p>
+
+      <div class="why-list">
+        <div class="why-item">
+          <div class="check-circle">&#10003;</div>
+          <div>
+            <h4>Honest, Upfront Pricing</h4>
+            <p>No surprise charges. We walk you through the work and cost before we begin.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="check-circle">&#10003;</div>
+          <div>
+            <h4>Truly Local &amp; Trusted</h4>
+            <p>Based in Johnson City — we serve our neighbors and take pride in our reputation.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="check-circle">&#10003;</div>
+          <div>
+            <h4>Fast Turnaround</h4>
+            <p>We show up when we say we will and finish the job efficiently the first time.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="check-circle">&#10003;</div>
+          <div>
+            <h4>All Makes &amp; Models</h4>
+            <p>We service Carrier, Trane, Lennox, Goodman, Rheem, York, and more.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+  <div class="sec-label">Reach Out</div>
+  <h2>Get in Touch</h2>
+  <p class="sec-sub">Call us, or fill out the form and we'll get back to you promptly.</p>
+
+  <div class="contact-wrap">
+
+    <!-- Left: info -->
+    <div class="contact-details">
+
+      <div class="cd-item">
+        <div class="cd-icon">&#128222;</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:4239293157">(423) 929-3157</a>
+        </div>
+      </div>
+
+      <div class="cd-item">
+        <div class="cd-icon">&#128205;</div>
+        <div>
+          <h4>Address</h4>
+          <p>124 Carrville Rd<br />Johnson City, TN 37601</p>
+        </div>
+      </div>
+
+      <div class="cd-item">
+        <div class="cd-icon">&#9200;</div>
+        <div>
+          <h4>Hours</h4>
+          <p>Call for current availability</p>
+        </div>
+      </div>
+
+      <div class="review-box">
+        <div>
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+        <div class="review-text">
+          <strong>5.0 on Google</strong>
+          4 reviews — our customers say it best. Trusted local HVAC in Johnson City.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: form -->
+    <div class="contact-form">
+      <h3>Request a Free Estimate</h3>
+
+      <div class="form-row">
+        <div class="field">
+          <label>First Name</label>
+          <input type="text" placeholder="John" />
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(423) 000-0000" />
+      </div>
+
+      <div class="field">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>AC Repair</option>
+          <option>AC Installation</option>
+          <option>Heating Repair</option>
+          <option>Heating Installation</option>
+          <option>Heat Pump Service</option>
+          <option>Maintenance / Tune-Up</option>
+          <option>Emergency Service</option>
+          <option>Indoor Air Quality</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your issue or what you need…"></textarea>
+      </div>
+
+      <button class="form-btn">Send Request &#8594;</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <p>
+    <strong>Elizabethton Heating &amp; Cooling</strong>
+    &nbsp;&#183;&nbsp;
+    124 Carrville Rd, Johnson City, TN 37601
+    &nbsp;&#183;&nbsp;
+    <a href="tel:4239293157">(423) 929-3157</a>
+  </p>
+  <p style="margin-top:8px">&copy; 2026 Elizabethton Heating &amp; Cooling. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
